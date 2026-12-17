@@ -1,0 +1,20 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib revision: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Build completed successfully (3698 jobs).
+'QueueHeterogeneity.weight_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.stationary_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.stationary_unique_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.admits_iff_threshold' does not depend on any axioms
+'QueueHeterogeneity.aggregate_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.mean_mono_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.mean_strict_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.optimum_majorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.centered_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.two_mass_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.TwoParameters.optimum_attained_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.kim_ahn_righter_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.kim_ahn_righter_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.kim_ahn_righter_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueueHeterogeneity.kim_ahn_righter_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+15 theorem audits passed (standard Lean axioms only).
+Exact checks: 2850 cutoff formulas, 300 ordered adjacent splits, 441 many-server policy comparisons, and the worked example.

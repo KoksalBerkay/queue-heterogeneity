@@ -1,0 +1,305 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Concentrating capacity in queues with nonpreemptible background work},
+  pdfauthor={Köksal Berkay Denktaş}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\W}{W^\star}
+\newcommand{\orcid}[1]{\href{https://orcid.org/#1}{\texttt{#1}}}
+
+\title[Concentrating capacity with background work]{Concentrating capacity in queues with\\nonpreemptible background work}
+\author[K.\ B.\ Denkta\c{s}]{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \orcid{0009-0008-9261-1007}.}
+\date{December 18, 2026}
+\subjclass[2020]{60K25, 90B22}
+\keywords{Heterogeneous servers, queueing, majorization, threshold control, background jobs}
+
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Kim, Ahn, and Righter conjectured in 2011 that balancing the speeds of two servers
+at fixed total capacity cannot reduce the optimal mean primary sojourn time when
+unused capacity is occupied by nonpreemptible background work. I prove the
+conjecture and extend it to arbitrary finite numbers of servers by majorization.
+For a fixed vector of thresholds, a more concentrated allocation weakly increases each
+departure rate from the \emph{waiting} line. The expected number of primaries
+in service equals a sum of stationary tail probabilities for that same line.
+These two facts allow a single stationary comparison to account for both waiting
+and service. I also give a finite formula for the two-server optimum, identify
+the exact flat region, and show strict increase before it.
+\end{abstract}
+\maketitle
+
+\section{Model and result}
+Consider two servers that can always start a background job when a foreground
+job is not assigned. Once started, the background job cannot be interrupted.
+Even when no foreground job is present, a new arrival has to wait for a
+completion. This matters: the waiting line alone can describe the events that
+start foreground service, but it does not record which servers are
+currently serving foreground jobs.
+
+More precisely, primaries arrive as a Poisson process of rate \(\lambda>0\).
+There are \(m\) servers of rates \(\mu_1\ge\cdots\ge\mu_m>0\), with
+\(M=\sum_j\mu_j>\lambda\). A server takes an exponential time of rate
+\(\mu_j\) per job, independently, for either class. Secondary jobs are always
+available. At each completion the available server must start a job; service
+is nonpreemptive. The objective is mean stationary time from primary arrival
+to primary departure, including service; write \(\W(\boldsymbol\mu)\) for the
+minimum achievable value at rate vector \(\boldsymbol\mu\). Kim, Ahn, and Righter call this
+\emph{waiting time}; I use \emph{sojourn time} to distinguish it from time spent
+in the line. Their Theorems 1--2 give an optimal policy with finite ordered
+integer thresholds
+\[
+  1=T_1\le T_2\le\cdots\le T_m.
+\]
+An available server \(j\) starts a primary precisely when at least \(T_j\)
+primaries are waiting. I use that theorem to restrict the optimization. The cutoffs can be implemented
+by taking the oldest waiting primary, as the 2011 theorem permits.
+
+\begin{theorem}[Capacity majorization]
+\label{thm:maj}
+Suppose \(\boldsymbol a\) and \(\boldsymbol b\) are positive nonincreasing rate vectors
+of the same length and sum \(M\), with common arrival rate \(0<\lambda<M\).
+If
+\[
+  \sum_{j=1}^k a_j\ \ge\ \sum_{j=1}^k b_j
+  \qquad (1\le k\le m),
+\]
+then \(\W(\boldsymbol a)\le \W(\boldsymbol b)\). In particular the balanced
+vector maximizes the minimum mean primary sojourn time at fixed total capacity.
+\end{theorem}
+
+\begin{theorem}[Two servers: strict increase and the plateau]
+\label{thm:two}
+Put \(\mu_1=M-s,\ \mu_2=s\), and interpret \(s=0\) as one server of rate \(M\).
+The optimal mean sojourn time \(W(s)\) is nondecreasing on \(0\le s\le M/2\).
+It is strictly increasing on
+\[
+  [0,s_\ast],\qquad s_\ast=\frac{M(M-\lambda)}{3M-2\lambda},
+\]
+and is constant on \([s_\ast,M/2]\). Its endpoint and plateau values are
+\[
+  W(0)=\frac{1}{M-\lambda}+\frac{1}{M},\qquad
+  W(s_\ast)=\frac{1}{M-\lambda}+\frac{2}{M}.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:two} answers Conjecture 1 of \cite[\S\,2.4]{kar}, which
+asserted the weak monotonicity on the entire interval. Kim, Ahn, and Righter
+already identified both values and the plateau, and verified monotonicity
+for cutoffs 1, 2, and 3. The comparison here applies to every cutoff and
+adds the strict statement before the plateau.
+
+\section{What the waiting line counts}
+Fix thresholds and let \(N(t)\) count waiting primary jobs, excluding jobs
+in service. Write
+\[
+  k(n)=\#\{j:T_j\le n\},\qquad
+  d(n)=\sum_{j=1}^{k(n)}\mu_j\quad(n\ge 1).
+\]
+Since a service completion at \(j\) happens at rate \(\mu_j\) regardless
+of class, it reduces \(N\) by one exactly when \(n\ge T_j\). Thus \(N\) is
+a birth--death chain with birth rate \(\lambda\), death rate \(d(n)\) at
+positive levels, and stationary probabilities
+\begin{equation}
+  \pi_n=\frac{w_n}{Z},\qquad
+  w_0=1,\quad w_n=\prod_{i=1}^n\frac{\lambda}{d(i)},\qquad
+  Z=\sum_{n\ge0}w_n.                                    \label{eq:stationary}
+\end{equation}
+After the last threshold all death rates equal \(M\). This gives geometric
+tails, hence normalization, a finite first moment, and positive recurrence.
+The finite server-class state may be adjoined to \(N\): since \(N\) hits \(0\)
+with finite mean return time and from \(N=0\) there is a fixed positive
+probability that all servers complete before the next arrival (clearing any
+primaries in service), the all-background state is reachable from every state
+with finite mean return time, yielding a unique stationary distribution and
+the usual regenerative description.
+
+Let \(B_j\) indicate a primary in service at server \(j\). Uniformize events
+at rate \(M+\lambda\). A completion at \(j\) resets \(B_j\) to
+\(\ind_{\{N\ge T_j\}}\) evaluated just before the event, while every other
+event leaves \(B_j\) unchanged. Because the event type is independent of the
+pre-event state, stationarity gives
+\(\E B_j = \bigl(1-\frac{\mu_j}{M+\lambda}\bigr)\E B_j + \frac{\mu_j}{M+\lambda}\Pp(N\ge T_j)\),
+and cancelling \(\mu_j/(M+\lambda)>0\) yields
+\begin{equation}
+  \E B_j=\Pp(N\ge T_j).
+  \label{eq:reset}
+\end{equation}
+The right-hand side is a stationary probability, not a pointwise equality
+between the current class and queue length. Summing \eqref{eq:reset} gives
+\(\sum_{j=1}^m\E B_j=\sum_{j=1}^m\Pp(N\ge T_j)=\E[k(N)]\), and applying
+Little's law \cite{little} to primaries gives the fixed-policy sojourn time
+\begin{equation}
+  W_T(\boldsymbol\mu)
+  =\frac{1}{\lambda}\sum_{n\ge0}\pi_n\{n+k(n)\}.
+  \label{eq:cost}
+\end{equation}
+In particular, the correct increasing reward is \(n+k(n)\); applying the
+waiting-line comparison to \(n\) alone would omit time in service.
+
+\section{Comparing capacity allocations}
+I first compare two rate vectors at the same thresholds. Under the
+hypothesis of Theorem~\ref{thm:maj}, the rates satisfy \(d_a(n)\ge d_b(n)\)
+at every positive level. With weights from \eqref{eq:stationary}, for \(i<j\)
+this gives
+\[
+  w^a_jw^b_i\le w^a_iw^b_j .
+\]
+One can see this by cancelling the factors at levels at most \(i\) and
+comparing the remaining factors one by one. Here is a form of the
+consequence that also handles strictness. For a nondecreasing reward \(f\) of
+at most linear growth,
+\begin{align*}
+  Z_a Z_b\bigl(\E_b f(N)-\E_a f(N)\bigr)
+  &=\sum_{i<j}
+     \bigl(w^a_iw^b_j-w^a_jw^b_i\bigr)\bigl(f(j)-f(i)\bigr)\\
+  &\ge0 .
+\end{align*}
+The identity follows by symmetrizing finite sums and passing to the
+limit using geometric tails. A positive term at any pair \(i<j\) makes
+the comparison strict; in particular, since \(f(n)=n+k(n)\) is strictly
+increasing, any pair \(i<j\) with \(w^a_iw^b_j>w^a_jw^b_i\) gives strict
+inequality. With \(f(n)=n+k(n)\), equations
+\eqref{eq:stationary}--\eqref{eq:cost} give \(W_T(\boldsymbol a)\le
+W_T(\boldsymbol b)\) for every common threshold vector. Taking the infimum
+over all finite ordered threshold vectors on both sides, then invoking the
+threshold theorem, proves Theorem~\ref{thm:maj}. Every nonincreasing vector
+of sum \(M\) majorizes the equal vector.
+
+\section{Two-server formulas and strictness}
+Write \(r=\lambda/M\), \(x=s/M\), and \(a=\lambda/(M-s)\), so that
+\(r=(1-x)a\). For \(s>0\), let \(k\ge0\) denote the number of positive
+waiting levels at which only the fast server accepts a primary. The slow
+server's threshold is \(k+1\). The stationary weights and rewards are
+\[
+  w_k(n)=a^{\min(n,k)}r^{(n-k)_+},\qquad
+  f_k(n)=n+\ind_{\{n\ge1\}}+\ind_{\{n\ge k+1\}} .
+\]
+Let \(Z_k=\sum_n w_k(n)\) and \(B=r/(1-r)+2r\), the mean count at \(k=0\).
+For all \(k\), the centered numerator is
+\begin{equation}
+  G_k:=\sum_{n\ge0}w_k(n)\{f_k(n)-B\}
+  =\sum_{i=1}^k a^i\left[x\left(2+\frac{i}{1-r}\right)-1\right].
+  \label{eq:gap}
+\end{equation}
+To check this, increase the cutoff from \(k\) to \(k+1\) and set \(i=k+1\).
+For \(n<i\) neither weight nor reward changes. For \(n\ge i\), since
+\(w_k(n)=(1-x)a^i r^{n-i}\) and \(w_{k+1}(n)=a^i r^{n-i}\), the added weight
+is \(xa^i r^{n-i}\) at prior reward \(n+2\); the reward drops by \(1\) at
+\(n=i\) only, where \(w_{k+1}(i)=a^i\). Since
+\(\sum_{j\ge0}r^j(i+j+2-B)=\frac{i+2-B}{1-r}+\frac{r}{(1-r)^2}=2+\frac{i}{1-r}\),
+the increment in \(G\) is
+\[
+  xa^i\sum_{j\ge0}r^j(i+j+2-B)-a^i
+  =a^i\left[x\left(2+\frac{i}{1-r}\right)-1\right].
+\]
+Since \(G_0=0\), this proves \eqref{eq:gap}. The response for this cutoff is
+\begin{equation}
+  W_k(s)=\frac{B+G_k/Z_k}{\lambda},\qquad
+  Z_k=\frac{1+x\sum_{i=1}^k a^i}{1-r}.                  \label{eq:formula}
+\end{equation}
+The formula for \(Z_k\) follows by summing the same weight increments and
+works for all \(a>0\) without requiring \(a<1\) or dividing by \(1-a\).
+
+The brackets in \eqref{eq:gap} are increasing in \(i\). All are
+nonnegative exactly when \(x\ge (1-r)/(3-2r)\). Thus at or above that
+point cutoff \(k=0\) is optimal. Below it, \(k=1\) beats \(k=0\).
+The formulas also give a finite way to find an optimal cutoff. Choose
+\(K\) so that all brackets are nonnegative for \(i>K\). For \(k\ge K\),
+both \(G_k\) and \(Z_k\) are nondecreasing. If \(G_K\le0\), then
+\(G_k/Z_k\ge G_K/Z_k\ge G_K/Z_K\) (since \(G_K\le0\) and \(Z_k\ge Z_K>0\));
+otherwise \(G_k/Z_k\ge0\), so \(k=0\) already beats the tail of the search.
+It therefore suffices to search \(0\le k\le K\).
+
+For \(0<s<t<s_\ast\), choose an optimal cutoff at \(t\). It has \(k\ge1\);
+otherwise it could not beat \(k=0\). Keeping that cutoff and replacing \(t\)
+by \(s\) strictly increases the death rate at waiting level one, so the pair
+\(i=0,j=1\) in the comparison has \(w^s_0 w^t_1-w^s_1 w^t_0=\frac{\lambda}{M-t}-\frac{\lambda}{M-s}>0\)
+and \(f_k(1)-f_k(0)=2>0\); optimizing at \(s\) cannot undo the strict
+improvement. For \(s<s_\ast\le t\) insert an intermediate positive rate
+below \(s_\ast\) and then use weak comparison.
+At \(s=0\) the waiting count has geometric parameter \(r\) and reward
+\(f_{\mathrm{one}}(n)=n+\ind_{\{n\ge1\}}\). Its death rates dominate
+those of every positive two-server cutoff; compare first with the same
+two-server reward and then use \(f_{\mathrm{one}}(n)\le f_k(n)\).
+The latter inequality is strict at \(n=k+1\), a state of positive
+probability. Using an attaining cutoff establishes \(W(0)<W(t)\) for every
+\(t>0\). The displayed values in Theorem~\ref{thm:two} follow from the
+geometric mean and the additional reward per server.
+
+\begin{samepage}
+\begin{example}
+Set \(M=1\) and \(\lambda=1/2\). At \(s=1/5\), the first bracket in
+\eqref{eq:gap} is negative and all later ones are positive. The optimum
+is to use the slow server only if at least two primaries are waiting:
+\(G_1=-1/8\), \(Z_1=9/4\), and \(W(1/5)=35/9\). Once the slow rate
+reaches \(1/4\), both servers can be used at any positive queue length and
+the mean is \(4\).
+\end{example}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Slow rate & Optimal slow cutoff & Mean sojourn \\
+\midrule
+\(0\) & omitted & \(3\) \\
+\(1/5\) & \(2\) & \(35/9\) \\
+\(1/4\) through \(1/2\) & \(1\) is optimal & \(4\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+
+\section{Scope and verification}
+The results apply to the all-busy background-work model with fixed total
+capacity, identical exponential service laws across classes at each server,
+a permanent supply of secondaries, and stationary mean sojourn time. The
+classical idle-server model, where a primary can enter a free server
+immediately, is distinct; in particular, the 2026 result of Wang et al.\
+\cite{wang} proves threshold optimality for an idle-server system with one
+fast and two identical slow servers, whereas the present analysis relies on
+the 2011 optimal-threshold theorem \cite{kar} for the background-work model.
+
+The companion Lean 4 project formalizes the stationary weight and balance
+identities, convergence of the moments, the likelihood-ratio comparison
+with its strict witness, the general threshold-optimum comparison, and the
+two-server cutoff, strictness, and endpoint formulas by exact real
+identities and inequalities. The continuous-time probabilistic model,
+Little's law, and the original threshold-optimality theorem of \cite{kar}
+are stated and sourced in this paper and are not formalized in Lean.
+
+\section*{Disclosure}
+GPT 6.3 Astra assisted with literature review, proof discovery, the Lean
+development, and initial manuscript drafting. Gemini 4 Neon reviewed the
+manuscript and edited the exposition. The accompanying source and audit
+script identify the formal claims checked by Lean.
+
+\begin{thebibliography}{9}
+\bibitem{kar}
+J. H. Kim, H.-S. Ahn, and R. Righter,
+\emph{Managing queues with heterogeneous servers},
+Journal of Applied Probability \textbf{48} (2011), no.~2, 435--452.
+\href{https://doi.org/10.1239/jap/1308662637}{doi:10.1239/jap/1308662637}.
+
+\bibitem{little}
+J. D. C. Little,
+\emph{A proof for the queuing formula: \(L=\lambda W\)},
+Operations Research \textbf{9} (1961), no.~3, 383--387.
+\href{https://doi.org/10.1287/opre.9.3.383}{doi:10.1287/opre.9.3.383}.
+
+\bibitem{wang}
+W. Wang, T. Ameen, Y. Chen, Y. Hong, J. Nichols, and M. Zurek,
+\emph{Optimality of a threshold policy for a queueing system with one
+fast server and two identical slow servers},
+\href{https://arxiv.org/abs/2607.22580}{arXiv:2607.22580}, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,17 @@
+import QueueHeterogeneity
+
+#print axioms QueueHeterogeneity.weight_balance
+#print axioms QueueHeterogeneity.stationary_normalized
+#print axioms QueueHeterogeneity.stationary_unique_balance
+#print axioms QueueHeterogeneity.admits_iff_threshold
+#print axioms QueueHeterogeneity.aggregate_reward
+#print axioms QueueHeterogeneity.mean_mono_likelihood
+#print axioms QueueHeterogeneity.mean_strict_likelihood
+#print axioms QueueHeterogeneity.optimum_majorization
+#print axioms QueueHeterogeneity.centered_sum
+#print axioms QueueHeterogeneity.two_mass_closed
+#print axioms QueueHeterogeneity.TwoParameters.optimum_attained_two
+#print axioms QueueHeterogeneity.kim_ahn_righter_conjecture
+#print axioms QueueHeterogeneity.kim_ahn_righter_strict
+#print axioms QueueHeterogeneity.kim_ahn_righter_plateau
+#print axioms QueueHeterogeneity.kim_ahn_righter_zero

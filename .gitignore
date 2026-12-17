@@ -1,0 +1,15 @@
+.lake/
+.cache/
+.toolchain/
+.toolhome/
+.tmp/
+*.log
+*.aux
+*.out
+__pycache__/
+*.zip
+.DS_Store
+/AGENTS.md
+/REVIEW.md
+/LITERATURE.md
+/SOURCES.md
